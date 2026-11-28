@@ -20,12 +20,14 @@ jobs:
         run: |
           mkdir project
           unzip -q NeOtvechay_Android_Project.zip -d project
-          PROJECT_DIR=$(dirname "$(find project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          if [ -z "$PROJECT_DIR" ] || [ "$PROJECT_DIR" = "project" ]; then
+          SETTINGS_FILE=$(find project -type f \( -name settings.gradle -o -name settings.gradle.kts \) -print -quit)
+          if [ -z "$SETTINGS_FILE" ]; then
             echo "Project settings file not found"
             exit 1
           fi
+          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Found project in $PROJECT_DIR"
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -33,8 +35,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle if wrapper is missing
-        if: ${{ hashFiles('project/**/gradlew') == '' }}
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -53,5 +54,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NeOtvechay-APK
-          path: '**/build/outputs/apk/deb
-ug/*.apk'
+          path: '**/build/outputs/apk/debu
+          g/*.apk'
